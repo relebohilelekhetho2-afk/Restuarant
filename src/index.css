@@ -1,0 +1,271 @@
+/* src/index.css — FIXED BLUR & CONSISTENT */
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: #141414;
+  color: #fff;
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+.app-container {
+  min-height: 100vh;
+  background: #141414;
+  position: relative; /* Fix for blur */
+  z-index: 1;
+}
+
+/* Navbar (Netflix Style) */
+.navbar-custom {
+  background: linear-gradient(to bottom, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 100%) !important;
+  backdrop-filter: blur(10px);
+  border: none !important;
+  padding: 1rem 0;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000; /* High z-index, no overlap */
+  transition: background 0.3s ease;
+}
+
+.navbar-custom.scrolled {
+  background: #000 !important;
+}
+
+.navbar-brand {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #e50914 !important;
+  letter-spacing: 1px;
+}
+
+.nav-link-custom {
+  color: #fff !important;
+  font-weight: 500;
+  padding: 0.5rem 1rem !important;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+.nav-link-custom:hover, .nav-link-custom.active {
+  color: #e50914 !important;
+  background: rgba(229, 9, 20, 0.1);
+}
+
+/* Hero Section (Featured Movie) */
+.hero-section {
+  height: 80vh;
+  background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.8)), var(--hero-bg);
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: flex-end;
+  padding: 2rem 4rem;
+  position: relative;
+  z-index: 2; /* Above blur */
+}
+
+.hero-content h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 4.5rem;
+  font-weight: 700;
+  text-shadow: 2px 2px 8px rgba(0,0,0,0.8);
+  margin-bottom: 1rem;
+}
+
+.hero-content p {
+  font-size: 1.3rem;
+  max-width: 600px;
+  margin-bottom: 1.5rem;
+  text-shadow: 1px 1px 4px rgba(0,0,0,0.8);
+}
+
+.btn-netflix {
+  background: #e50914;
+  color: white;
+  border: none;
+  padding: 0.75rem 2rem;
+  font-weight: 600;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+  z-index: 3; /* Above everything */
+}
+
+.btn-netflix:hover {
+  background: #f40612;
+  transform: scale(1.05);
+}
+
+/* Movie Cards (Row Style) */
+.section-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.8rem;
+  margin: 3rem 0 1rem 2rem;
+  color: #fff;
+  z-index: 2;
+}
+
+.movie-row {
+  overflow-x: auto;
+  padding: 1rem 2rem;
+  scrollbar-width: none;
+  z-index: 2;
+}
+
+.movie-row::-webkit-scrollbar {
+  display: none;
+}
+
+.movie-card {
+  min-width: 220px;
+  max-width: 220px;
+  margin-right: 0.75rem;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  position: relative;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.movie-card:hover {
+  transform: scale(1.08);
+  z-index: 10;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8);
+}
+
+.movie-card img {
+  width: 100%;
+  height: 330px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.movie-card .card-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(transparent, rgba(0,0,0,0.9));
+  padding: 1.5rem 1rem 1rem;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 3;
+}
+
+.movie-card:hover .card-overlay {
+  opacity: 1;
+}
+
+.movie-title {
+  font-weight: 600;
+  font-size: 1.1rem;
+  margin-bottom: 0.25rem;
+}
+
+.movie-rating {
+  color: #46d369;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+/* Review Cards */
+.review-item {
+  background: #221f1f;
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+  border-left: 4px solid #e50914;
+  transition: all 0.3s ease;
+  z-index: 2;
+}
+
+.review-item:hover {
+  background: #2a2525;
+  transform: translateX(4px);
+}
+
+.review-user {
+  color: #e50914;
+  font-weight: 600;
+}
+
+.review-rating {
+  color: #46d369;
+  font-weight: 600;
+}
+
+/* Auth Pages */
+.auth-container {
+  max-width: 450px;
+  margin: 8rem auto;
+  padding: 3rem 2.5rem;
+  background: rgba(0, 0, 0, 0.75);
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+  z-index: 2;
+}
+
+.auth-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 3rem;
+  color: #e50914;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+/* Buttons */
+.btn-primary, .btn-netflix {
+  background: #e50914;
+  border: none;
+  border-radius: 4px;
+  padding: 0.75rem 1.5rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  z-index: 3;
+}
+
+.btn-primary:hover, .btn-netflix:hover {
+  background: #f40612;
+  transform: translateY(-2px);
+}
+
+/* Skeleton */
+.skeleton {
+  background: #2a2a2a;
+  background-image: linear-gradient(90deg, #2a2a2a 25%, #333 50%, #2a2a2a 75%);
+  background-size: 200% 100%;
+  animation: loading 1.8s infinite;
+  z-index: 2;
+}
+
+@keyframes loading {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hero-content h1 {
+    font-size: 2.8rem;
+  }
+  .hero-section {
+    padding: 1rem;
+    height: 60vh;
+  }
+  .movie-card {
+    min-width: 160px;
+    max-width: 160px;
+  }
+  .movie-card img {
+    height: 240px;
+  }
+}
